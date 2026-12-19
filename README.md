@@ -1,5 +1,7 @@
 # ORION — Premium Android AI Companion
 
+![ORION — Personal AI Companion](assets/orion-banner.jpg)
+
 Production-structured React Native (Expo 52 + TypeScript) Android application paired with a secure Node.js backend powered by verified **fal.ai** endpoints (`openrouter/router/openai/v1/chat/completions`, `fal-ai/wizper`, `fal-ai/elevenlabs/tts/turbo-v2.5`).
 
 ## Quick Start
