@@ -31,6 +31,15 @@ jobs:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
 
+      - name: Verify Expo account and initialize EAS project
+        working-directory: orion-app
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          test -n "$EXPO_TOKEN" || { echo "EXPO_TOKEN is missing from repository Actions secrets"; exit 1; }
+          eas whoami
+          eas init --non-interactive
+
       - name: Install Android app dependencies
         working-directory: orion-app
         run: npm install
@@ -41,4 +50,6 @@ jobs:
 
       - name: Build installable Android APK (Preview Profile)
         working-directory: orion-app
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: eas build --platform android --profile preview --non-interactive
