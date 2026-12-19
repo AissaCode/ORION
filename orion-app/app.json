@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "ORION",
+    "slug": "orion-ai-companion",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.orion.companion",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#07090F"
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.INTERNET",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
+    },
+    "splash": {
+      "backgroundColor": "#07090F",
+      "resizeMode": "contain"
+    },
+    "plugins": [
+      [
+        "expo-av",
+        {
+          "microphonePermission": "ORION needs microphone access so you can speak naturally with your AI companion."
+        }
+      ]
+    ],
+    "extra": {
+      "apiBaseUrl": "https://your-orion-backend.example.com"
+    }
+  }
+}

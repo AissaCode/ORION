@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+data/usage.json
+*.log
+.expo/
+android/app/build/
+*.keystore
+*.jks

@@ -1,0 +1,44 @@
+name: Build ORION Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'orion-app/**'
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Expo & EAS CLI
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Install Android app dependencies
+        working-directory: orion-app
+        run: npm install
+
+      - name: Typecheck TypeScript
+        working-directory: orion-app
+        run: npm run typecheck
+
+      - name: Build installable Android APK (Preview Profile)
+        working-directory: orion-app
+        run: eas build --platform android --profile preview --non-interactive
