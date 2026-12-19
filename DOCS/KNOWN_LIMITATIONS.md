@@ -1,4 +1,4 @@
-# Known Limitations & Honest Engineering Disclosure
+# Known Limitations
 
 1. **No binary `.apk` compiled inside this sandbox:** The execution VM has Node 18, Python 3, and Java 17, but does **not** have Android SDK, Gradle, `adb`, or outbound internet access for `npm install`. Complete React Native (Expo 52) source code, `eas.json`, and a GitHub Actions workflow (`.github/workflows/android-apk.yml`) are included so you can produce the installable APK via Expo EAS or CI.
 2. **No live `FAL_KEY` verification:** No `FAL_KEY` is present in this environment, and outbound network access is disabled on the VM. Upstream fal.ai calls were verified against official docs and tested locally via mocked HTTP transport only.

@@ -1,8 +1,8 @@
-# ORION — Premium Android AI Companion
+# ORION — Personal AI Companion for Android
 
 ![ORION — Personal AI Companion](assets/orion-banner.jpg)
 
-Production-structured React Native (Expo 52 + TypeScript) Android application paired with a secure Node.js backend powered by verified **fal.ai** endpoints (`openrouter/router/openai/v1/chat/completions`, `fal-ai/wizper`, `fal-ai/elevenlabs/tts/turbo-v2.5`).
+A React Native Android app built with Expo 52 and TypeScript, paired with a Node.js backend. ORION uses **fal.ai** services for chat, speech recognition, and voice synthesis.
 
 ## Quick Start
 
@@ -30,7 +30,7 @@ npm run build:apk:preview # Cloud-built installable APK via Expo EAS
 ```
 Alternatively, push to GitHub with `EXPO_TOKEN` configured in Repository Secrets to trigger `.github/workflows/android-apk.yml`.
 
-## Security Guarantee
+## Security Design
 - `FAL_KEY` exists **only** on `orion-backend` via environment variables.
 - Zero secrets are stored in `orion-app/`, APK assets, URLs, or logs.
 - All backend logs and upstream error payloads pass through `redactSecrets()`.
@@ -39,5 +39,5 @@ Alternatively, push to GitHub with `EXPO_TOKEN` configured in Repository Secrets
 ## Documentation
 - `DOCS/MODELS_AND_PRICING.md` — Verified fal.ai endpoint IDs, schemas, and pricing
 - `DOCS/TESTING_REPORT.md` — Executed automated test results & manual Android checklist
-- `DOCS/KNOWN_LIMITATIONS.md` — Honest sandbox, APK, and live-API limitations
+- `DOCS/KNOWN_LIMITATIONS.md` — Build, deployment, and integration limitations
 - `DOCS/DEPLOYMENT.md` — Production backend hosting & APK installation guide
