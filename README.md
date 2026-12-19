@@ -2,6 +2,9 @@
 
 ![ORION — Personal AI Companion](assets/orion-banner.jpg)
 
+[![Android APK Build](https://github.com/AissaCode/ORION/actions/workflows/android-apk.yml/badge.svg)](https://github.com/AissaCode/ORION/actions/workflows/android-apk.yml)
+[![Backend Tests](https://github.com/AissaCode/ORION/actions/workflows/tests.yml/badge.svg)](https://github.com/AissaCode/ORION/actions/workflows/tests.yml)
+
 A React Native Android app built with Expo 52 and TypeScript, paired with a Node.js backend. ORION uses **fal.ai** services for chat, speech recognition, and voice synthesis.
 
 ## Quick Start
