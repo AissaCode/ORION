@@ -61,7 +61,7 @@ export const HistoryScreen: React.FC<Props> = ({
                 <Text style={[styles.meta, { color: palette.textMuted }]}>
                   {item.messages.length} msgs · {new Date(item.updatedAt).toLocaleDateString()}
                 </Text>
-              </View>
+              </Pressable>
             )}
             <View style={styles.actions}>
               <Pressable onPress={() => { setEditingId(item.id); setEditTitle(item.title); }} hitSlop={8}>
